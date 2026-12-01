@@ -17,7 +17,11 @@ function brandsPlugin(): Plugin {
     load(resolved) {
       if (resolved !== `\0${id}`) return
       const root = path.dirname(createRequire(import.meta.url).resolve('simple-icons'))
-      const meta = JSON.parse(readFileSync(path.join(root, 'data/simple-icons.json'), 'utf8')) as { title: string; slug: string; aliases?: { aka?: string[] } }[]
+      const meta = JSON.parse(readFileSync(path.join(root, 'data/simple-icons.json'), 'utf8')) as {
+        title: string
+        slug: string
+        aliases?: { aka?: string[] }
+      }[]
       const rows = meta.flatMap((m) => {
         const d = /<path d="([^"]+)"/.exec(readFileSync(path.join(root, 'icons', `${m.slug}.svg`), 'utf8'))?.[1]
         return d ? [[m.slug, m.title, d, ...(m.aliases?.aka ?? [])]] : []

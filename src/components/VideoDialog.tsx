@@ -70,7 +70,12 @@ function Body({ style, pages, current, title }: Props) {
 
   const stories = useMemo<VideoStory[]>(() => {
     const pick = scope === 'one' ? [current] : pages.map((_, i) => i)
-    return pick.map((i) => ({ html: pages[i].html, vars: pages[i].vars, index: i, frames: Math.round(storySeconds(pages[i].html, auto ? null : seconds) * FPS) }))
+    return pick.map((i) => ({
+      html: pages[i].html,
+      vars: pages[i].vars,
+      index: i,
+      frames: Math.round(storySeconds(pages[i].html, auto ? null : seconds) * FPS),
+    }))
   }, [scope, current, pages, auto, seconds])
 
   const props: StoryVideoProps = { style, stories, total: pages.length, animation, progressBar }
@@ -215,12 +220,19 @@ function Body({ style, pages, current, title }: Props) {
         </div>
         {rendering ? (
           <div className="space-y-2">
-            <div className="h-2 overflow-hidden rounded-full bg-white/[0.08]" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(status.progress * 100)}>
+            <div
+              className="h-2 overflow-hidden rounded-full bg-white/[0.08]"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(status.progress * 100)}
+            >
               <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${status.progress * 100}%` }} />
             </div>
             <div className="flex items-center gap-2">
               <span className="flex items-center gap-2 text-xs text-ink-muted tabular-nums">
-                <Loader2 className="size-3.5 animate-spin" /> {status.text} · {Math.round(status.progress * 100)} %{status.remaining !== null && ` · faltan ≈ ${fmtTime(status.remaining)}`}
+                <Loader2 className="size-3.5 animate-spin" /> {status.text} · {Math.round(status.progress * 100)} %
+                {status.remaining !== null && ` · faltan ≈ ${fmtTime(status.remaining)}`}
               </span>
               <Button variant="danger" className="ml-auto" onClick={() => abort.current?.abort()}>
                 Cancelar
@@ -233,7 +245,8 @@ function Body({ style, pages, current, title }: Props) {
           </Button>
         )}
         <p className="text-xs text-ink-muted">
-          Se genera en tu computadora, sin subir nada. Remotion suma un evento anónimo de uso por cada render. Mantené esta pestaña a la vista: si queda en segundo plano, va más lento.
+          Se genera en tu computadora, sin subir nada. Remotion suma un evento anónimo de uso por cada render. Mantené esta pestaña a la vista: si queda en
+          segundo plano, va más lento.
         </p>
       </div>
     </div>

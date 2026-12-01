@@ -13,7 +13,10 @@ const SOURCES: { id: Source; label: string }[] = [
 const LIMIT = 150
 
 function search(list: IconEntry[], q: string): IconEntry[] {
-  const tokens = q.toLowerCase().split(/[\s-]+/).filter(Boolean)
+  const tokens = q
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .filter(Boolean)
   if (!tokens.length) return list
   const hits = list.filter((e) => {
     const hay = `${e.label} ${e.id} ${e.keywords ?? ''}`.toLowerCase()

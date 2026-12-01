@@ -17,12 +17,34 @@ function ProgressBar({ style, progress }: { style: StoryStyle; progress: number 
   return (
     <div style={{ position: 'absolute', left: side, right: side, top: top - 36, height: 8 }}>
       <div style={{ position: 'absolute', inset: 0, borderRadius: 999, background: style.colors.muted, opacity: 0.3 }} />
-      <div style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: `${(progress * 100).toFixed(2)}%`, borderRadius: 999, background: style.colors.accent }} />
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          bottom: 0,
+          width: `${(progress * 100).toFixed(2)}%`,
+          borderRadius: 999,
+          background: style.colors.accent,
+        }}
+      />
     </div>
   )
 }
 
-function AnimatedStory({ style, story, total, animation, progressBar }: { style: StoryStyle; story: VideoStory; total: number; animation: AnimationKind; progressBar: boolean }) {
+function AnimatedStory({
+  style,
+  story,
+  total,
+  animation,
+  progressBar,
+}: {
+  style: StoryStyle
+  story: VideoStory
+  total: number
+  animation: AnimationKind
+  progressBar: boolean
+}) {
   const frame = useCurrentFrame()
   const rootRef = useRef<HTMLDivElement>(null)
   // Layout effect: the style is in place before the frame is captured.

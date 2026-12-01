@@ -61,7 +61,10 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
     if (busy) return
     if (mode === 'google') {
       if (!query.trim()) return setMessage({ ok: false, text: 'Falta el nombre de la fuente o el link de Google Fonts.' })
-      return run(() => importGoogleFont(query), () => setQuery(''))
+      return run(
+        () => importGoogleFont(query),
+        () => setQuery(''),
+      )
     }
     if (!file) return setMessage({ ok: false, text: 'Falta elegir el archivo de la fuente.' })
     return run(
@@ -119,7 +122,9 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
           {mode === 'google' ? (
             <>
               <TextField label="Nombre o link" value={query} onChange={setQuery} placeholder="Playfair Display, o https://fonts.google.com/specimen/…" />
-              <p className="text-xs text-ink-muted">Se descarga una sola vez (Google ve el nombre de la fuente y tu IP) y queda guardada en este navegador: después funciona sin conexión.</p>
+              <p className="text-xs text-ink-muted">
+                Se descarga una sola vez (Google ve el nombre de la fuente y tu IP) y queda guardada en este navegador: después funciona sin conexión.
+              </p>
             </>
           ) : (
             <>
@@ -132,10 +137,17 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
                     <Upload className="size-4" /> {file ? 'Cambiar' : 'Elegir archivo'}
                   </Button>
                   <span className="min-w-0 flex-1 truncate text-xs text-ink-muted">{file ? file.name : '.woff2, .woff, .ttf u .otf (hasta 8 MB)'}</span>
-                  <input id={fileId} ref={fileRef} type="file" accept=".woff2,.woff,.ttf,.otf" className="hidden" onChange={(e) => {
+                  <input
+                    id={fileId}
+                    ref={fileRef}
+                    type="file"
+                    accept=".woff2,.woff,.ttf,.otf"
+                    className="hidden"
+                    onChange={(e) => {
                       pickFile(e.target.files?.[0])
                       e.target.value = ''
-                    }} />
+                    }}
+                  />
                 </div>
               </div>
               {file && (
@@ -182,7 +194,11 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
                 <Button aria-pressed={bodyFont === f.id} className={bodyFont === f.id ? 'ring-1 ring-accent' : ''} onClick={() => onUse('bodyFont', f.id)}>
                   Texto
                 </Button>
-                <Button aria-pressed={headingFont === f.id} className={headingFont === f.id ? 'ring-1 ring-accent' : ''} onClick={() => onUse('headingFont', f.id)}>
+                <Button
+                  aria-pressed={headingFont === f.id}
+                  className={headingFont === f.id ? 'ring-1 ring-accent' : ''}
+                  onClick={() => onUse('headingFont', f.id)}
+                >
                   Títulos
                 </Button>
                 {confirming === f.id ? (
@@ -196,7 +212,12 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
                     Borrar
                   </Button>
                 ) : (
-                  <button type="button" title={`Borrar ${f.label}`} onClick={() => setConfirming(f.id)} className="rounded-md p-2 text-ink-muted hover:bg-danger/10 hover:text-danger">
+                  <button
+                    type="button"
+                    title={`Borrar ${f.label}`}
+                    onClick={() => setConfirming(f.id)}
+                    className="rounded-md p-2 text-ink-muted hover:bg-danger/10 hover:text-danger"
+                  >
                     <Trash2 className="size-4" />
                     <span className="sr-only">Borrar {f.label}</span>
                   </button>

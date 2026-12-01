@@ -133,7 +133,11 @@ export function loadLucide(): Promise<Catalog> {
 
 function brandComp(path: string): IconComp {
   return ({ className, size = 24 }) =>
-    createElement('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', width: size, height: size, fill: 'currentColor', className, 'aria-hidden': true }, createElement('path', { d: path }))
+    createElement(
+      'svg',
+      { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', width: size, height: size, fill: 'currentColor', className, 'aria-hidden': true },
+      createElement('path', { d: path }),
+    )
 }
 
 export function loadBrands(): Promise<Catalog> {

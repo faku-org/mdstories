@@ -45,8 +45,7 @@ const json = (body: unknown, status = 200) =>
     headers: { 'content-type': 'application/json; charset=utf-8' },
   })
 
-const html = (body: string, status = 200) =>
-  new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8' } })
+const html = (body: string, status = 200) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8' } })
 
 // Chromium holds ~400 MB per render; two at a time keeps the VPS predictable.
 let active = 0
@@ -87,9 +86,7 @@ async function runRender(body: RenderBody, origin: string) {
 
   const id = crypto.randomUUID()
   try {
-    const result = await withSlot(() =>
-      renderStories({ md, title }, { baseUrl: BASE_URL, outDir: OUT_DIR, id }),
-    )
+    const result = await withSlot(() => renderStories({ md, title }, { baseUrl: BASE_URL, outDir: OUT_DIR, id }))
     return json({
       ok: true,
       id,

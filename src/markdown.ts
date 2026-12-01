@@ -65,5 +65,10 @@ export function countWords(md: string): number {
 
 export function titleFromMd(md: string): string {
   const h = md.match(/^#{1,3}\s+(.+)$/m)
-  return h ? h[1].replace(/[*_`#]/g, '').trim().slice(0, 80) : ''
+  return h
+    ? h[1]
+        .replace(/[*_`#]/g, '')
+        .trim()
+        .slice(0, 80)
+    : ''
 }

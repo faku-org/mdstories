@@ -2,11 +2,11 @@
 
 Below `768px` (`useMediaQuery('(max-width: 767px)')`) the three-column layout becomes one area at a time with a bottom tab bar (`MobileNav`).
 
-| Tab | Shows |
-|---|---|
-| Editor | Title, open/new file, Markdown textarea, word and story count |
+| Tab       | Shows                                                                                                                        |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Editor    | Title, open/new file, Markdown textarea, word and story count                                                                |
 | Historias | Story preview (swipe left/right to change story), safe-zone and preview toggles, story strip, save / PNG / video, export all |
-| Ajustes | The same settings tabs as desktop, full width |
+| Ajustes   | The same settings tabs as desktop, full width                                                                                |
 
 Rules:
 

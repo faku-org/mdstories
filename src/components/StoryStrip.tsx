@@ -7,7 +7,14 @@ const SCALE = 0.1
 const SCALE_COMPACT = 0.065
 
 /** Thumbnails double as the export sources: each root is registered by position. */
-export function StoryStrip(props: { style: StoryStyle; pages: Page[]; current: number; onSelect: (i: number) => void; register: (i: number, el: HTMLDivElement | null) => void; compact?: boolean }) {
+export function StoryStrip(props: {
+  style: StoryStyle
+  pages: Page[]
+  current: number
+  onSelect: (i: number) => void
+  register: (i: number, el: HTMLDivElement | null) => void
+  compact?: boolean
+}) {
   const { style, pages, current, onSelect, register } = props
   const scale = props.compact ? SCALE_COMPACT : SCALE
   return (
@@ -24,14 +31,7 @@ export function StoryStrip(props: { style: StoryStyle; pages: Page[]; current: n
             style={{ width: STORY_W * scale, height: STORY_H * scale }}
           >
             <div className="pointer-events-none origin-top-left" style={{ transform: `scale(${scale})` }}>
-              <StoryPage
-                style={style}
-                html={p.html}
-                vars={p.vars}
-                index={i}
-                total={pages.length}
-                rootRef={(el) => register(i, el)}
-              />
+              <StoryPage style={style} html={p.html} vars={p.vars} index={i} total={pages.length} rootRef={(el) => register(i, el)} />
             </div>
             {p.overflow && <TriangleAlert className="absolute top-1 right-1 size-4 text-danger" />}
           </button>

@@ -17,7 +17,15 @@ export interface VideoRenderOptions {
 export async function renderStoryVideo(props: StoryVideoProps, opts: VideoRenderOptions): Promise<Blob> {
   const render = (hardwareAcceleration: 'prefer-hardware' | 'prefer-software') =>
     renderMediaOnWeb({
-      composition: { id: 'story-video', component: StoryVideo, durationInFrames: totalFrames(props.stories), fps: FPS, width: STORY_W, height: STORY_H, defaultProps: props },
+      composition: {
+        id: 'story-video',
+        component: StoryVideo,
+        durationInFrames: totalFrames(props.stories),
+        fps: FPS,
+        width: STORY_W,
+        height: STORY_H,
+        defaultProps: props,
+      },
       inputProps: props,
       container: 'mp4',
       videoCodec: 'h264',
