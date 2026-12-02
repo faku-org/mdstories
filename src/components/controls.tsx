@@ -34,16 +34,7 @@ export function Slider(props: {
           {unit}
         </span>
       </div>
-      <input
-        id={id}
-        type="range"
-        className="w-full"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
+      <input id={id} type="range" className="w-full" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
     </div>
   )
 }
@@ -200,13 +191,28 @@ export function IconPicker(props: {
       <span className="text-sm">{props.label}</span>
       <div role="radiogroup" aria-label={props.label} className="grid grid-cols-8 gap-1 max-md:grid-cols-6">
         {props.allowNone && (
-          <button type="button" role="radio" aria-checked={props.value === null} title="Ninguno" className={cell(props.value === null)} onClick={() => props.onChange(null)}>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={props.value === null}
+            title="Ninguno"
+            className={cell(props.value === null)}
+            onClick={() => props.onChange(null)}
+          >
             <Ban className="size-4" />
             <span className="sr-only">Ninguno</span>
           </button>
         )}
         {props.extra?.map((x) => (
-          <button key={x.value} type="button" role="radio" aria-checked={props.value === x.value} title={x.label} className={cell(props.value === x.value)} onClick={() => props.onChange(x.value)}>
+          <button
+            key={x.value}
+            type="button"
+            role="radio"
+            aria-checked={props.value === x.value}
+            title={x.label}
+            className={cell(props.value === x.value)}
+            onClick={() => props.onChange(x.value)}
+          >
             {x.node}
             <span className="sr-only">{x.label}</span>
           </button>
@@ -220,7 +226,15 @@ export function IconPicker(props: {
         {ICON_IDS.map((id) => {
           const Icon = ICONS[id]
           return (
-            <button key={id} type="button" role="radio" aria-checked={props.value === id} title={id} className={cell(props.value === id)} onClick={() => props.onChange(id)}>
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={props.value === id}
+              title={id}
+              className={cell(props.value === id)}
+              onClick={() => props.onChange(id)}
+            >
               <Icon className="size-4" />
               <span className="sr-only">{id}</span>
             </button>

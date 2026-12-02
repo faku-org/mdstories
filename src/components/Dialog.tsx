@@ -2,7 +2,19 @@ import { X } from 'lucide-react'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 
 /** Native modal dialog: focus trap, Esc and the backdrop come for free. Children mount only while open. */
-export function Dialog({ open, onClose, title, children, className = '' }: { open: boolean; onClose: () => void; title: string; children: ReactNode; className?: string }) {
+export function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+  className = '',
+}: {
+  open: boolean
+  onClose: () => void
+  title: string
+  children: ReactNode
+  className?: string
+}) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   useEffect(() => {
@@ -25,7 +37,12 @@ export function Dialog({ open, onClose, title, children, className = '' }: { ope
             <h2 id={titleId} className="text-sm font-semibold">
               {title}
             </h2>
-            <button type="button" onClick={onClose} title="Cerrar (Esc)" className="rounded-md p-1.5 max-md:p-3 text-ink-muted hover:bg-white/[0.08] hover:text-ink">
+            <button
+              type="button"
+              onClick={onClose}
+              title="Cerrar (Esc)"
+              className="rounded-md p-1.5 max-md:p-3 text-ink-muted hover:bg-white/[0.08] hover:text-ink"
+            >
               <X className="size-4" />
               <span className="sr-only">Cerrar</span>
             </button>

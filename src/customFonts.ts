@@ -188,7 +188,8 @@ export async function importGoogleFont(input: string): Promise<StoredFont> {
     if (parsed.length) break
     parsed = await query(q)
   }
-  if (!parsed.length) throw new Error(navigator.onLine ? `Google Fonts no tiene “${family}”. Revisá el nombre.` : 'Sin conexión: no se pudo consultar Google Fonts.')
+  if (!parsed.length)
+    throw new Error(navigator.onLine ? `Google Fonts no tiene “${family}”. Revisá el nombre.` : 'Sin conexión: no se pudo consultar Google Fonts.')
 
   const latin = parsed.filter(isLatin)
   const chosen = latin.length ? latin : parsed.slice(0, 2)

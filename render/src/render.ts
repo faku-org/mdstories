@@ -55,10 +55,7 @@ function draft({ md, title }: RenderInput) {
   return { docId: crypto.randomUUID(), title: title ?? '', md }
 }
 
-export async function renderStories(
-  input: RenderInput,
-  opts: { baseUrl: string; outDir: string; id: string },
-): Promise<RenderResult> {
+export async function renderStories(input: RenderInput, opts: { baseUrl: string; outDir: string; id: string }): Promise<RenderResult> {
   const started = performance.now()
   const instance = await getBrowser()
   const context = await instance.newContext({

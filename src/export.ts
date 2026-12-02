@@ -19,8 +19,7 @@ export async function renderAll(nodes: HTMLElement[], fontEmbedCSS: string, onPr
   return urls
 }
 
-export const renderThumb = (node: HTMLElement, fontEmbedCSS: string) =>
-  toJpeg(node, { ...base, pixelRatio: 0.16, quality: 0.75, fontEmbedCSS })
+export const renderThumb = (node: HTMLElement, fontEmbedCSS: string) => toJpeg(node, { ...base, pixelRatio: 0.16, quality: 0.75, fontEmbedCSS })
 
 export function slug(s: string): string {
   return (

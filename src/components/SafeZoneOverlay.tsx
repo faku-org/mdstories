@@ -37,9 +37,7 @@ export function SafeZoneOverlay({ style, index, total }: { style: StoryStyle; in
       <div className="absolute inset-x-0 bottom-0 h-[300px] bg-linear-to-t from-black/45 to-transparent" />
       <div className="absolute inset-x-[32px] bottom-[60px] flex items-center gap-[28px] font-sans text-white">
         <Camera className="size-[56px]" />
-        <div className="flex h-[96px] flex-1 items-center rounded-full border-[3px] border-white/80 px-[36px] text-[32px]">
-          Enviar mensaje
-        </div>
+        <div className="flex h-[96px] flex-1 items-center rounded-full border-[3px] border-white/80 px-[36px] text-[32px]">Enviar mensaje</div>
         <Heart className="size-[56px]" />
         <Send className="size-[56px]" />
       </div>

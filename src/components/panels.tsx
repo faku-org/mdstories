@@ -34,17 +34,20 @@ export function TypographyPanel({ style, set }: { style: StoryStyle; set: SetSty
         <Button className="w-full" onClick={() => setManaging(true)}>
           <Plus className="size-4" /> Agregar o importar fuente
         </Button>
-        <FontsDialog
-          open={managing}
-          onClose={() => setManaging(false)}
-          bodyFont={body.id}
-          headingFont={head.id}
-          onUse={(role, id) => patch({ [role]: id })}
-        />
+        <FontsDialog open={managing} onClose={() => setManaging(false)} bodyFont={body.id} headingFont={head.id} onUse={(role, id) => patch({ [role]: id })} />
       </Group>
       <Group title="Tamaño y peso">
         <Slider label="Tamaño del texto" value={style.baseSize} min={24} max={80} unit="px" onChange={(v) => patch({ baseSize: v })} />
-        <Slider label="Escala de títulos" value={style.headingScale} min={1.05} max={1.7} step={0.01} digits={2} unit="×" onChange={(v) => patch({ headingScale: v })} />
+        <Slider
+          label="Escala de títulos"
+          value={style.headingScale}
+          min={1.05}
+          max={1.7}
+          step={0.01}
+          digits={2}
+          unit="×"
+          onChange={(v) => patch({ headingScale: v })}
+        />
         <Slider
           label={`Peso del texto (${body.min}–${body.max})`}
           value={clampWeight(body, style.bodyWeight)}
@@ -64,8 +67,26 @@ export function TypographyPanel({ style, set }: { style: StoryStyle; set: SetSty
       </Group>
       <Group title="Espaciado">
         <Slider label="Interlineado" value={style.lineHeight} min={1} max={2.2} step={0.01} digits={2} onChange={(v) => patch({ lineHeight: v })} />
-        <Slider label="Espacio entre párrafos" value={style.paragraphSpacing} min={0} max={2.5} step={0.05} digits={2} unit="em" onChange={(v) => patch({ paragraphSpacing: v })} />
-        <Slider label="Espaciado de letras" value={style.letterSpacing} min={-0.06} max={0.15} step={0.005} digits={3} unit="em" onChange={(v) => patch({ letterSpacing: v })} />
+        <Slider
+          label="Espacio entre párrafos"
+          value={style.paragraphSpacing}
+          min={0}
+          max={2.5}
+          step={0.05}
+          digits={2}
+          unit="em"
+          onChange={(v) => patch({ paragraphSpacing: v })}
+        />
+        <Slider
+          label="Espaciado de letras"
+          value={style.letterSpacing}
+          min={-0.06}
+          max={0.15}
+          step={0.005}
+          digits={3}
+          unit="em"
+          onChange={(v) => patch({ letterSpacing: v })}
+        />
         <Slider
           label="Espaciado de títulos"
           value={style.headingLetterSpacing}
@@ -164,7 +185,12 @@ export function LayoutPanel({ style, set }: { style: StoryStyle; set: SetStyle }
         </Button>
       </Group>
       <Group title="Cortes">
-        <Toggle label="--- empieza una historia nueva" hint="Usá una línea con --- en el Markdown para forzar el corte." checked={style.hrBreak} onChange={(v) => patch({ hrBreak: v })} />
+        <Toggle
+          label="--- empieza una historia nueva"
+          hint="Usá una línea con --- en el Markdown para forzar el corte."
+          checked={style.hrBreak}
+          onChange={(v) => patch({ hrBreak: v })}
+        />
       </Group>
     </div>
   )
@@ -226,7 +252,12 @@ export function BrandPanel({ style, set }: { style: StoryStyle; set: SetStyle })
       </Group>
       <Group title="Pie">
         <Toggle label="Número de historia (02 / 07)" checked={b.showPageNumber} onChange={(v) => brand({ showPageNumber: v })} />
-        <Toggle label="Indicador de continuación" hint="Se oculta en la última historia." checked={b.showContinue} onChange={(v) => brand({ showContinue: v })} />
+        <Toggle
+          label="Indicador de continuación"
+          hint="Se oculta en la última historia."
+          checked={b.showContinue}
+          onChange={(v) => brand({ showContinue: v })}
+        />
         {b.showContinue && (
           <>
             <TextField label="Texto del indicador" value={b.continueLabel} placeholder="Seguí" onChange={(v) => brand({ continueLabel: v })} />
@@ -269,7 +300,12 @@ export function TemplatesPanel(props: {
       </div>
       <Button onClick={() => props.onApply(t)}>Aplicar</Button>
       {!t.builtIn && (
-        <button type="button" title={`Borrar ${t.name}`} onClick={() => props.onDelete(t)} className="rounded-md p-2 text-ink-muted hover:bg-danger/10 hover:text-danger max-md:p-3">
+        <button
+          type="button"
+          title={`Borrar ${t.name}`}
+          onClick={() => props.onDelete(t)}
+          className="rounded-md p-2 text-ink-muted hover:bg-danger/10 hover:text-danger max-md:p-3"
+        >
           <Trash2 className="size-4" />
           <span className="sr-only">Borrar {t.name}</span>
         </button>
@@ -304,7 +340,9 @@ export function TemplatesPanel(props: {
         {props.user.length ? (
           <ul className="space-y-1">{props.user.map(row)}</ul>
         ) : (
-          <div className="rounded-lg border border-dashed border-line p-4 text-center text-xs text-ink-muted">Ajustá el estilo y guardalo con un nombre arriba.</div>
+          <div className="rounded-lg border border-dashed border-line p-4 text-center text-xs text-ink-muted">
+            Ajustá el estilo y guardalo con un nombre arriba.
+          </div>
         )}
       </Group>
       <Group title="Incluidos">
@@ -355,7 +393,12 @@ export function HistoryPanel(props: { entries: HistoryEntry[]; currentId: string
                   {fmt.format(e.updatedAt)} · {e.pages} {e.pages === 1 ? 'historia' : 'historias'}
                 </div>
               </button>
-              <button type="button" title={`Borrar ${e.title}`} onClick={() => props.onDelete(e)} className="rounded-md p-2 text-ink-muted hover:bg-danger/10 hover:text-danger">
+              <button
+                type="button"
+                title={`Borrar ${e.title}`}
+                onClick={() => props.onDelete(e)}
+                className="rounded-md p-2 text-ink-muted hover:bg-danger/10 hover:text-danger"
+              >
                 <Trash2 className="size-4" />
                 <span className="sr-only">Borrar {e.title}</span>
               </button>

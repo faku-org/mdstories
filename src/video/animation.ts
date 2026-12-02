@@ -38,7 +38,8 @@ export function storySeconds(html: string, fixed: number | null): number {
 const ease = Easing.out(Easing.cubic)
 
 /** Eased 0..1 over [start, start + len] frames. */
-const ramp = (frame: number, start: number, len: number) => interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease })
+const ramp = (frame: number, start: number, len: number) =>
+  interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease })
 
 function show(el: Element | null, p: number, lift = 0) {
   if (!el) return

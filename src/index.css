@@ -178,10 +178,18 @@ input[type='range'] {
   margin-top: calc(var(--st-ps) * 0.6em);
 }
 
-.story-content h1 { font-size: var(--st-h1); }
-.story-content h2 { font-size: var(--st-h2); }
-.story-content h3 { font-size: var(--st-h3); }
-.story-content :is(h4, h5, h6) { font-size: 1em; }
+.story-content h1 {
+  font-size: var(--st-h1);
+}
+.story-content h2 {
+  font-size: var(--st-h2);
+}
+.story-content h3 {
+  font-size: var(--st-h3);
+}
+.story-content :is(h4, h5, h6) {
+  font-size: 1em;
+}
 
 .story-content p {
   text-wrap: pretty;

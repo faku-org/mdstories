@@ -14,7 +14,8 @@ interface Props {
   onNew: () => void
 }
 
-const PLACEHOLDER = 'Pegá tu Markdown acá o arrastrá un archivo .md\n\n# Título\n\nTexto con **negrita** y *cursiva*.\n\n---\n\nUna línea con --- empieza otra historia.'
+const PLACEHOLDER =
+  'Pegá tu Markdown acá o arrastrá un archivo .md\n\n# Título\n\nTexto con **negrita** y *cursiva*.\n\n---\n\nUna línea con --- empieza otra historia.'
 
 export function EditorPane({ title, md, pageCount, overflowCount, onTitle, onMd, onOpenFile, onNew }: Props) {
   const [dragging, setDragging] = useState(false)

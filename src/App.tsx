@@ -46,9 +46,7 @@ export default function App() {
   // Phones show one area at a time (bottom tabs) instead of the three-column desktop layout.
   const mobile = useMediaQuery('(max-width: 767px)')
   // Headless renders need the export sources on screen: `?render=1` opens on the strip.
-  const [tab, setTab] = useState<MobileTab>(() =>
-    new URLSearchParams(location.search).has('render') ? 'stories' : 'editor',
-  )
+  const [tab, setTab] = useState<MobileTab>(() => (new URLSearchParams(location.search).has('render') ? 'stories' : 'editor'))
 
   // Imported fonts load after startup: re-render so every story picks up the real family.
   const customFonts = useSyncExternalStore(subscribeFonts, getCustomFonts)
@@ -301,7 +299,13 @@ export default function App() {
             <Button onClick={() => setVideo(true)} title="Exportar como video MP4 con animaciones" className="max-md:flex-1">
               <Film className="size-4" /> Video
             </Button>
-            <Button variant="primary" className="ml-auto max-md:order-last max-md:w-full" onClick={exportAll} disabled={!!busy} title="Descargar todas (Ctrl+Shift+E)">
+            <Button
+              variant="primary"
+              className="ml-auto max-md:order-last max-md:w-full"
+              onClick={exportAll}
+              disabled={!!busy}
+              title="Descargar todas (Ctrl+Shift+E)"
+            >
               {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
               {busy ?? `Exportar ${pages.length > 1 ? `${pages.length} historias (.zip)` : 'PNG'}`}
             </Button>
