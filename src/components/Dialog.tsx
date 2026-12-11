@@ -29,11 +29,11 @@ export function Dialog({
       aria-labelledby={titleId}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className={`m-auto max-h-[85vh] w-[min(560px,92vw)] flex-col overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/60 open:flex ${className}`}
+      className={`m-auto max-h-[85vh] w-[min(560px,92vw)] flex-col overflow-hidden rounded-panel border border-border bg-surface p-0 text-text shadow-float backdrop:bg-black/60 open:flex ${className}`}
     >
       {open && (
         <>
-          <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+          <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
             <h2 id={titleId} className="text-sm font-semibold">
               {title}
             </h2>
@@ -41,7 +41,7 @@ export function Dialog({
               type="button"
               onClick={onClose}
               title="Cerrar (Esc)"
-              className="rounded-md p-1.5 max-md:p-3 text-ink-muted hover:bg-white/[0.08] hover:text-ink"
+              className="rounded-control p-1.5 max-md:p-3 text-muted hover:bg-text/[0.08] hover:text-text"
             >
               <X className="size-4" />
               <span className="sr-only">Cerrar</span>

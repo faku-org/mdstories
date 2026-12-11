@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
  *
  * Keys: `mod` = Ctrl (⌘ on Mac). Combos with `mod` work while typing; plain keys do not.
  */
-export type ShortcutId = 'prev' | 'next' | 'first' | 'last' | 'save' | 'exportOne' | 'exportAll' | 'preview' | 'exitPreview' | 'safeZones' | 'help'
+export type ShortcutId = 'prev' | 'next' | 'first' | 'last' | 'save' | 'exportOne' | 'exportAll' | 'preview' | 'exitPreview' | 'safeZones' | 'theme' | 'help'
 
 export type ShortcutGroup = 'Historias' | 'Archivo' | 'Vista' | 'Ayuda'
 
@@ -28,6 +28,7 @@ export const SHORTCUTS: Shortcut[] = [
   { id: 'preview', keys: 'p', label: 'Modo preview: ver solo lo que se exporta', group: 'Vista' },
   { id: 'exitPreview', keys: 'escape', label: 'Salir del modo preview', group: 'Vista' },
   { id: 'safeZones', keys: 'z', label: 'Mostrar u ocultar las zonas seguras', group: 'Vista' },
+  { id: 'theme', keys: 't', label: 'Cambiar entre tema oscuro y claro', group: 'Vista' },
   { id: 'help', keys: '?', label: 'Ver los atajos', group: 'Ayuda' },
 ]
 

@@ -25,7 +25,7 @@ export function EditorPane({ title, md, pageCount, overflowCount, onTitle, onMd,
   return (
     <section
       aria-label="Editor de Markdown"
-      className="relative flex min-h-0 flex-col border-r border-line max-md:border-r-0"
+      className="relative flex min-h-0 flex-col border-r border-border max-md:border-r-0"
       onDragOver={(e) => {
         e.preventDefault()
         setDragging(true)
@@ -38,13 +38,13 @@ export function EditorPane({ title, md, pageCount, overflowCount, onTitle, onMd,
         if (f) onOpenFile(f)
       }}
     >
-      <div className="flex items-center gap-2 border-b border-line p-3">
+      <div className="flex items-center gap-2 border-b border-border p-3">
         <input
           aria-label="Título del archivo"
           value={title}
           onChange={(e) => onTitle(e.target.value)}
           placeholder={titleFromMd(md) || 'Sin título'}
-          className="h-9 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-sm font-semibold max-md:h-11 max-md:text-base placeholder:text-ink-muted hover:bg-white/[0.04] focus:bg-white/[0.06]"
+          className="h-9 min-w-0 flex-1 rounded-control bg-transparent px-2 text-sm font-semibold max-md:h-11 max-md:text-base placeholder:text-muted hover:bg-text/[0.04] focus:bg-text/[0.06]"
         />
         <Button onClick={() => fileRef.current?.click()} title="Abrir archivo .md">
           <FolderOpen className="size-4" /> Abrir
@@ -71,9 +71,9 @@ export function EditorPane({ title, md, pageCount, overflowCount, onTitle, onMd,
         onChange={(e) => onMd(e.target.value)}
         spellCheck
         placeholder={PLACEHOLDER}
-        className="min-h-0 flex-1 resize-none bg-transparent p-4 font-mono text-[13px] leading-relaxed max-md:text-base outline-none placeholder:text-ink-muted/60"
+        className="min-h-0 flex-1 resize-none bg-transparent p-4 font-mono text-[13px] leading-relaxed max-md:text-base outline-none placeholder:text-muted/60"
       />
-      <div className="flex items-center gap-3 border-t border-line px-4 py-2 text-xs text-ink-muted tabular-nums">
+      <div className="flex items-center gap-3 border-t border-border px-4 py-2 text-xs text-muted tabular-nums">
         <span>{words.toLocaleString('es-AR')} palabras</span>
         <span>·</span>
         <span>
@@ -86,7 +86,7 @@ export function EditorPane({ title, md, pageCount, overflowCount, onTitle, onMd,
         )}
       </div>
       {dragging && (
-        <div className="pointer-events-none absolute inset-2 flex items-center justify-center rounded-xl border-2 border-dashed border-accent bg-canvas/85 text-sm font-medium">
+        <div className="pointer-events-none absolute inset-2 flex items-center justify-center rounded-card border-2 border-dashed border-accent bg-bg/85 text-sm font-medium">
           Soltá el archivo .md para abrirlo
         </div>
       )}

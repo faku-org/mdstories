@@ -27,7 +27,7 @@ export function StoryStrip(props: {
             onClick={() => onSelect(i)}
             aria-current={i === current}
             aria-label={`Historia ${i + 1}`}
-            className={`relative block overflow-hidden rounded-md ring-2 transition ${i === current ? 'ring-accent' : 'ring-transparent hover:ring-white/20'}`}
+            className={`relative block overflow-hidden rounded-control ring-2 transition ${i === current ? 'ring-accent' : 'ring-transparent hover:ring-text/20'}`}
             style={{ width: STORY_W * scale, height: STORY_H * scale }}
           >
             <div className="pointer-events-none origin-top-left" style={{ transform: `scale(${scale})` }}>

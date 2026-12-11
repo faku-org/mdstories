@@ -2,6 +2,9 @@
 
 Markdown → Instagram Stories (1080×1920 PNG). Client-only: Vite + React 19 + Tailwind v4.
 
+Live editor: https://stories.facupresa.com (Cloudflare Access). Render API: https://mdstories.wefaber.net
+(see [docs/render-api.md](docs/render-api.md)). Design: [DESIGN.md](DESIGN.md) extends the house system.
+
 ```bash
 bun install
 bun run dev
