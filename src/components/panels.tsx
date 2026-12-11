@@ -176,7 +176,7 @@ export function LayoutPanel({ style, set }: { style: StoryStyle; set: SetStyle }
         />
       </Group>
       <Group title="Área segura">
-        <p className="text-xs text-ink-muted">Instagram tapa ~250 px arriba (perfil) y ~340 px abajo (respuesta). El texto nunca sale de este marco.</p>
+        <p className="text-xs text-muted">Instagram tapa ~250 px arriba (perfil) y ~340 px abajo (respuesta). El texto nunca sale de este marco.</p>
         <Slider label="Arriba" value={style.safe.top} min={120} max={500} step={2} unit="px" onChange={(v) => safe({ top: v })} />
         <Slider label="Abajo" value={style.safe.bottom} min={160} max={600} step={2} unit="px" onChange={(v) => safe({ bottom: v })} />
         <Slider label="Laterales" value={style.safe.side} min={40} max={220} step={2} unit="px" onChange={(v) => safe({ side: v })} />
@@ -224,7 +224,7 @@ export function BrandPanel({ style, set }: { style: StoryStyle; set: SetStyle })
             {b.logo ? (
               <img src={b.logo} alt="Logo actual" className="size-12 rounded-full object-cover" />
             ) : (
-              <div className="flex size-12 items-center justify-center rounded-full border border-dashed border-line text-ink-muted">
+              <div className="flex size-12 items-center justify-center rounded-full border border-dashed border-border text-muted">
                 <ImagePlus className="size-5" />
               </div>
             )}
@@ -246,7 +246,7 @@ export function BrandPanel({ style, set }: { style: StoryStyle; set: SetStyle })
               }}
             />
           </div>
-          <p className="text-xs text-ink-muted">Se recorta a 256 px y se guarda solo en este navegador.</p>
+          <p className="text-xs text-muted">Se recorta a 256 px y se guarda solo en este navegador.</p>
         </div>
         {!b.logo && <IconPicker label="Ícono de marca (si no hay logo)" value={b.icon} allowNone onChange={(v) => brand({ icon: v })} />}
       </Group>
@@ -272,7 +272,11 @@ export function BrandPanel({ style, set }: { style: StoryStyle; set: SetStyle })
 function Swatch({ style }: { style: StoryStyle }) {
   const bg = style.bgMode === 'gradient' ? `linear-gradient(${style.gradientAngle}deg, ${style.colors.bg}, ${style.colors.bg2})` : style.colors.bg
   return (
-    <div className="flex h-12 w-9 flex-none flex-col items-center justify-center gap-1 rounded-md ring-1 ring-line" style={{ background: bg }} aria-hidden>
+    <div
+      className="flex h-12 w-9 flex-none flex-col items-center justify-center gap-1 rounded-control ring-1 ring-border"
+      style={{ background: bg }}
+      aria-hidden
+    >
       <span style={{ fontFamily: fontStack(getFont(style.headingFont)), color: style.colors.heading, fontWeight: 700 }} className="text-sm leading-none">
         Aa
       </span>
@@ -290,11 +294,11 @@ export function TemplatesPanel(props: {
 }) {
   const [name, setName] = useState('')
   const row = (t: Template) => (
-    <li key={t.id} className="flex items-center gap-3 rounded-lg p-1.5 hover:bg-white/[0.04]">
+    <li key={t.id} className="flex items-center gap-3 rounded-control p-1.5 hover:bg-text/[0.04]">
       <Swatch style={t.style} />
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-medium">{t.name}</div>
-        <div className="truncate text-xs text-ink-muted">
+        <div className="truncate text-xs text-muted">
           {getFont(t.style.headingFont).label} + {getFont(t.style.bodyFont).label}
         </div>
       </div>
@@ -304,7 +308,7 @@ export function TemplatesPanel(props: {
           type="button"
           title={`Borrar ${t.name}`}
           onClick={() => props.onDelete(t)}
-          className="rounded-md p-2 text-ink-muted hover:bg-danger/10 hover:text-danger max-md:p-3"
+          className="rounded-control p-2 text-muted hover:bg-danger/10 hover:text-danger max-md:p-3"
         >
           <Trash2 className="size-4" />
           <span className="sr-only">Borrar {t.name}</span>
@@ -328,19 +332,19 @@ export function TemplatesPanel(props: {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Nombre del template"
-            className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-2.5 text-sm placeholder:text-ink-muted/60 max-md:h-11 max-md:text-base"
+            className="h-9 min-w-0 flex-1 rounded-control border border-border bg-surface-2 px-2.5 text-sm placeholder:text-muted/60 max-md:h-11 max-md:text-base"
           />
           <Button type="submit" variant="primary">
             <Save className="size-4" /> Guardar
           </Button>
         </form>
-        <p className="text-xs text-ink-muted">Guarda tipografía, colores, alineación, área segura y marca (incluido el logo).</p>
+        <p className="text-xs text-muted">Guarda tipografía, colores, alineación, área segura y marca (incluido el logo).</p>
       </Group>
       <Group title="Mis templates">
         {props.user.length ? (
           <ul className="space-y-1">{props.user.map(row)}</ul>
         ) : (
-          <div className="rounded-lg border border-dashed border-line p-4 text-center text-xs text-ink-muted">
+          <div className="rounded-control border border-dashed border-border p-4 text-center text-xs text-muted">
             Ajustá el estilo y guardalo con un nombre arriba.
           </div>
         )}
@@ -360,36 +364,36 @@ export function HistoryPanel(props: { entries: HistoryEntry[]; currentId: string
   return (
     <div className="space-y-4">
       <div className="relative">
-        <Search className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-ink-muted" />
+        <Search className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-muted" />
         <input
           aria-label="Buscar en el historial"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Buscar"
-          className="h-9 w-full rounded-lg border border-line bg-surface-2 pr-2.5 pl-8 text-sm placeholder:text-ink-muted/60 max-md:h-11 max-md:text-base"
+          className="h-9 w-full rounded-control border border-border bg-surface-2 pr-2.5 pl-8 text-sm placeholder:text-muted/60 max-md:h-11 max-md:text-base"
         />
       </div>
-      <p className="text-xs text-ink-muted">
+      <p className="text-xs text-muted">
         {list.length} {list.length === 1 ? 'archivo' : 'archivos'} · se guarda solo en este navegador (IndexedDB)
       </p>
       {list.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-line p-4 text-center text-xs text-ink-muted">
+        <div className="rounded-control border border-dashed border-border p-4 text-center text-xs text-muted">
           {props.entries.length ? 'Nada coincide con la búsqueda.' : 'Guardá con Ctrl+S o exportá para que el archivo aparezca acá.'}
         </div>
       ) : (
         <ul className="space-y-1">
           {list.map((e) => (
-            <li key={e.id} className={`flex items-center gap-3 rounded-lg p-1.5 ${e.id === props.currentId ? 'bg-white/[0.06]' : 'hover:bg-white/[0.04]'}`}>
+            <li key={e.id} className={`flex items-center gap-3 rounded-control p-1.5 ${e.id === props.currentId ? 'bg-text/[0.06]' : 'hover:bg-text/[0.04]'}`}>
               {e.thumb ? (
-                <img src={e.thumb} alt="" className="h-16 w-9 flex-none rounded object-cover ring-1 ring-line" />
+                <img src={e.thumb} alt="" className="h-16 w-9 flex-none rounded object-cover ring-1 ring-border" />
               ) : (
-                <div className="flex h-16 w-9 flex-none items-center justify-center rounded bg-white/[0.06]">
-                  <FileText className="size-4 text-ink-muted" />
+                <div className="flex h-16 w-9 flex-none items-center justify-center rounded bg-text/[0.06]">
+                  <FileText className="size-4 text-muted" />
                 </div>
               )}
               <button type="button" onClick={() => props.onOpen(e)} className="min-w-0 flex-1 text-left">
                 <div className="truncate text-sm font-medium">{e.title}</div>
-                <div className="text-xs text-ink-muted">
+                <div className="text-xs text-muted">
                   {fmt.format(e.updatedAt)} · {e.pages} {e.pages === 1 ? 'historia' : 'historias'}
                 </div>
               </button>
@@ -397,7 +401,7 @@ export function HistoryPanel(props: { entries: HistoryEntry[]; currentId: string
                 type="button"
                 title={`Borrar ${e.title}`}
                 onClick={() => props.onDelete(e)}
-                className="rounded-md p-2 text-ink-muted hover:bg-danger/10 hover:text-danger"
+                className="rounded-control p-2 text-muted hover:bg-danger/10 hover:text-danger"
               >
                 <Trash2 className="size-4" />
                 <span className="sr-only">Borrar {e.title}</span>

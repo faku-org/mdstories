@@ -63,16 +63,16 @@ function Browser({ value, onPick }: { value: string | null; onPick: (id: string)
 
   return (
     <>
-      <div className="space-y-3 border-b border-line p-4">
+      <div className="space-y-3 border-b border-border p-4">
         <div className="relative">
-          <Search className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-ink-muted" />
+          <Search className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-muted" />
           <input
             autoFocus
             aria-label="Buscar ícono"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={source === 'brands' ? 'Buscar marca: instagram, github…' : 'Buscar en inglés: heart, camera…'}
-            className="h-9 w-full rounded-lg border border-line bg-surface-2 pr-2.5 pl-8 text-sm placeholder:text-ink-muted/60 max-md:h-11 max-md:text-base"
+            className="h-9 w-full rounded-control border border-border bg-surface-2 pr-2.5 pl-8 text-sm placeholder:text-muted/60 max-md:h-11 max-md:text-base"
           />
         </div>
         <div role="tablist" aria-label="Origen" className="flex gap-1">
@@ -83,12 +83,12 @@ function Browser({ value, onPick }: { value: string | null; onPick: (id: string)
               role="tab"
               aria-selected={source === s.id}
               onClick={() => setSource(s.id)}
-              className={`h-8 rounded-full px-3 text-xs max-md:h-10 max-md:text-sm font-medium transition-colors ${source === s.id ? 'bg-white/[0.1] text-ink' : 'text-ink-muted hover:text-ink'}`}
+              className={`h-8 rounded-full px-3 text-xs max-md:h-10 max-md:text-sm font-medium transition-colors ${source === s.id ? 'bg-text/[0.1] text-text' : 'text-muted hover:text-text'}`}
             >
               {s.label}
             </button>
           ))}
-          <span className="ml-auto self-center text-xs text-ink-muted tabular-nums" aria-live="polite">
+          <span className="ml-auto self-center text-xs text-muted tabular-nums" aria-live="polite">
             {list ? `${results.length.toLocaleString('es-AR')} ${results.length === 1 ? 'resultado' : 'resultados'}` : ''}
           </span>
         </div>
@@ -96,18 +96,18 @@ function Browser({ value, onPick }: { value: string | null; onPick: (id: string)
 
       <div className="min-h-48 flex-1 overflow-y-auto p-4">
         {error ? (
-          <div className="rounded-lg border border-dashed border-line p-4 text-center text-xs text-ink-muted">
+          <div className="rounded-control border border-dashed border-border p-4 text-center text-xs text-muted">
             No se pudieron cargar los íconos (sin conexión al servidor).{' '}
             <button type="button" className="text-accent underline" onClick={() => setAttempt((a) => a + 1)}>
               Reintentar
             </button>
           </div>
         ) : !list ? (
-          <div className="flex items-center justify-center gap-2 p-6 text-xs text-ink-muted">
+          <div className="flex items-center justify-center gap-2 p-6 text-xs text-muted">
             <Loader2 className="size-4 animate-spin" /> Cargando íconos…
           </div>
         ) : shown.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-line p-4 text-center text-xs text-ink-muted">Nada coincide con “{q}”.</div>
+          <div className="rounded-control border border-dashed border-border p-4 text-center text-xs text-muted">Nada coincide con “{q}”.</div>
         ) : (
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1" aria-label="Resultados">
             {shown.map((e) => (
@@ -121,7 +121,7 @@ function Browser({ value, onPick }: { value: string | null; onPick: (id: string)
                     void loadIcon(e.id)
                     onPick(e.id)
                   }}
-                  className={`flex size-11 w-full items-center justify-center rounded-md transition-colors ${value === e.id ? 'bg-accent text-on-accent' : 'bg-white/[0.06] text-ink hover:bg-white/[0.12]'}`}
+                  className={`flex size-11 w-full items-center justify-center rounded-control transition-colors ${value === e.id ? 'bg-accent text-on-accent' : 'bg-text/[0.06] text-text hover:bg-text/[0.12]'}`}
                 >
                   <e.Icon className="size-5" />
                 </button>
@@ -129,10 +129,10 @@ function Browser({ value, onPick }: { value: string | null; onPick: (id: string)
             ))}
           </ul>
         )}
-        {list && results.length > LIMIT && <p className="mt-3 text-center text-xs text-ink-muted">Mostrando {LIMIT}. Escribí más para acotar.</p>}
+        {list && results.length > LIMIT && <p className="mt-3 text-center text-xs text-muted">Mostrando {LIMIT}. Escribí más para acotar.</p>}
       </div>
 
-      <footer className="border-t border-line px-4 py-2 text-xs text-ink-muted">
+      <footer className="border-t border-border px-4 py-2 text-xs text-muted">
         {source === 'brands'
           ? 'Marcas: Simple Icons (CC0), incluidas en la app. Los logos son de sus dueños.'
           : 'Íconos: Lucide, incluidos en la app. Nada se pide a internet.'}

@@ -41,6 +41,17 @@ export default function App() {
   const [busy, setBusy] = useState<string | null>(null)
   const [toast, setToast] = useState<ToastData | null>(null)
   const [help, setHelp] = useState(false)
+  // Chrome theme (house tokens, Forest dark/light). index.html paints it before first
+  // render from the same storage key, so state starts from the painted <html> dataset.
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'))
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem('mds:theme', theme)
+    } catch {
+      // Private mode: the toggle still works for the session.
+    }
+  }, [theme])
   const [preview, setPreview] = useState(false)
   const [video, setVideo] = useState(false)
   // Phones show one area at a time (bottom tabs) instead of the three-column desktop layout.
@@ -231,6 +242,7 @@ export default function App() {
     exportOne: () => (busy ? undefined : exportCurrent()),
     exportAll: () => (busy ? undefined : exportAll()),
     safeZones: () => setShowSafe((v) => !v),
+    theme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
     help: () => setHelp((v) => !v),
     preview: () => setPreview((v) => !v),
     exitPreview: preview ? () => setPreview(false) : undefined,
@@ -281,12 +293,14 @@ export default function App() {
           onToggleSafe={() => setShowSafe((v) => !v)}
           onHelp={() => setHelp(true)}
           bare={preview}
+          theme={theme}
+          onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
           onTogglePreview={() => setPreview((v) => !v)}
           onGo={(i) => setCurrent(Math.max(0, Math.min(pages.length - 1, i)))}
         />
 
         {/* In preview mode the strip stays laid out off-screen: its nodes are the export sources. */}
-        <div className={preview ? 'pointer-events-none fixed top-0 left-[-20000px] opacity-0' : 'border-t border-line p-3'} inert={preview}>
+        <div className={preview ? 'pointer-events-none fixed top-0 left-[-20000px] opacity-0' : 'border-t border-border p-3'} inert={preview}>
           <StoryStrip style={style} pages={pages} current={current} onSelect={setCurrent} register={registerNode} compact={mobile} />
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button onClick={() => saveToHistory()} title="Guardar en el historial (Ctrl+S)" className="max-md:flex-1">

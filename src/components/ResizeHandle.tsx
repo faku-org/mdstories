@@ -67,7 +67,7 @@ export function ResizeHandle({ label, value, min, max, direction, onChange, onRe
         e.preventDefault()
       }}
     >
-      <span className="pointer-events-none absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-accent opacity-0 transition-opacity duration-150 group-hover:opacity-50 group-focus-visible:opacity-100 group-data-[active]:opacity-100" />
+      <span className="pointer-events-none absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-accent opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-50 group-focus-visible:opacity-100 group-data-[active]:opacity-100" />
     </div>
   )
 }

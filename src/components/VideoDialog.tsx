@@ -158,7 +158,7 @@ function Body({ style, pages, current, title }: Props) {
     <div className="min-h-0 flex-1 overflow-y-auto p-4">
       <div className="flex flex-col gap-5 sm:flex-row">
         <div className="flex-none space-y-2 self-start">
-          <div className="overflow-hidden rounded-lg ring-1 ring-line" style={{ width: 216, height: 384 }}>
+          <div className="overflow-hidden rounded-control ring-1 ring-border" style={{ width: 216, height: 384 }}>
             <Player
               component={StoryVideo}
               inputProps={props}
@@ -173,7 +173,7 @@ function Body({ style, pages, current, title }: Props) {
               acknowledgeRemotionLicense
             />
           </div>
-          <p className="w-54 text-xs text-ink-muted tabular-nums">
+          <p className="w-54 text-xs text-muted tabular-nums">
             {stories.length} {stories.length === 1 ? 'historia' : 'historias'} · {fmtTime(frames / FPS)} de video
             <br />
             Tarda ≈ {fmtTime(frames / rate)} en tu equipo
@@ -204,7 +204,7 @@ function Body({ style, pages, current, title }: Props) {
           )}
           <div className="space-y-1">
             <Segmented label="Animación" value={animation} onChange={setAnimation} options={ANIMATIONS.map((a) => ({ value: a.value, label: a.label }))} />
-            <p className="text-xs text-ink-muted">{ANIMATIONS.find((a) => a.value === animation)?.hint}</p>
+            <p className="text-xs text-muted">{ANIMATIONS.find((a) => a.value === animation)?.hint}</p>
           </div>
           <Toggle label="Barra de carga" hint="Una línea fina arriba que se llena durante la historia." checked={progressBar} onChange={setProgressBar} />
           <Toggle label="Duración automática" hint={`Según las palabras (de ${MIN_SECONDS} a ${MAX_SECONDS} s).`} checked={auto} onChange={setAuto} />
@@ -221,16 +221,16 @@ function Body({ style, pages, current, title }: Props) {
         {rendering ? (
           <div className="space-y-2">
             <div
-              className="h-2 overflow-hidden rounded-full bg-white/[0.08]"
+              className="h-2 overflow-hidden rounded-full bg-text/[0.08]"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(status.progress * 100)}
             >
-              <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${status.progress * 100}%` }} />
+              <div className="h-full rounded-full bg-accent transition-[width] duration-[var(--dur-layout)]" style={{ width: `${status.progress * 100}%` }} />
             </div>
             <div className="flex items-center gap-2">
-              <span className="flex items-center gap-2 text-xs text-ink-muted tabular-nums">
+              <span className="flex items-center gap-2 text-xs text-muted tabular-nums">
                 <Loader2 className="size-3.5 animate-spin" /> {status.text} · {Math.round(status.progress * 100)} %
                 {status.remaining !== null && ` · faltan ≈ ${fmtTime(status.remaining)}`}
               </span>
@@ -244,7 +244,7 @@ function Body({ style, pages, current, title }: Props) {
             <Film className="size-4" /> Generar {scope === 'each' ? (delivery === 'zip' ? 'videos (.zip)' : `${stories.length} MP4`) : 'MP4'}
           </Button>
         )}
-        <p className="text-xs text-ink-muted">
+        <p className="text-xs text-muted">
           Se genera en tu computadora, sin subir nada. Remotion suma un evento anónimo de uso por cada render. Mantené esta pestaña a la vista: si queda en
           segundo plano, va más lento.
         </p>

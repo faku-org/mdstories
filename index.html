@@ -4,8 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#121215" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c270f" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ecf2e9" />
+    <meta name="description" content="MD Stories: convertí Markdown en historias de Instagram (1080×1920 PNG o MP4), en el navegador." />
+    <meta name="robots" content="noindex, nofollow" />
     <title>MD Stories</title>
+    <script>
+      // Paint the chrome theme (house tokens, Forest) before first render: no flash.
+      // App.tsx reads the same key/dataset and owns the toggle from there.
+      try {
+        var t = localStorage.getItem('mds:theme')
+        if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

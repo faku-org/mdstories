@@ -12,7 +12,7 @@ const TABS: { id: MobileTab; label: string; icon: ReactNode }[] = [
 /** Phone navigation: one area at a time, thumb-reachable at the bottom. */
 export function MobileNav({ tab, onTab, overflowCount }: { tab: MobileTab; onTab: (t: MobileTab) => void; overflowCount: number }) {
   return (
-    <nav aria-label="Secciones" className="flex flex-none border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
+    <nav aria-label="Secciones" className="flex flex-none border-t border-border bg-surface pb-[env(safe-area-inset-bottom)]">
       <ul role="tablist" className="flex w-full">
         {TABS.map((t) => {
           const on = tab === t.id
@@ -23,7 +23,7 @@ export function MobileNav({ tab, onTab, overflowCount }: { tab: MobileTab; onTab
                 role="tab"
                 aria-selected={on}
                 onClick={() => onTab(t.id)}
-                className={`relative flex h-16 w-full flex-col items-center justify-center gap-1 text-xs font-medium transition-colors ${on ? 'text-accent' : 'text-ink-muted'}`}
+                className={`relative flex h-16 w-full flex-col items-center justify-center gap-1 text-xs font-medium transition-colors ${on ? 'text-accent' : 'text-muted'}`}
               >
                 <span className={`flex h-7 w-14 items-center justify-center rounded-full transition-colors ${on ? 'bg-accent/15' : ''}`}>{t.icon}</span>
                 {t.label}

@@ -1,11 +1,26 @@
-# Render API (mdstories.wefaber.net)
+# Render API
 
 Headless rendering of Markdown into stories. The app is client-only, so the service
 drives the real built app in Chromium (Playwright) and returns the same PNGs the
 export button produces — same pagination, same fonts, same html-to-image pipeline.
 
-Live: `https://mdstories.wefaber.net`
+Editor: `https://stories.facupresa.com` (Cloudflare Access, account holders only)
+API: `https://mdstories.wefaber.net` (kept during the transition; see Hosts)
 Source: `render/` · Service: `mdstories-render.service` on `127.0.0.1:4181`
+
+## Hosts
+
+Both hosts are vhosts on the VPS proxying to the same service, which also serves the
+built editor as its catch-all. The editor's canonical home is `stories.facupresa.com`
+behind Cloudflare Access; the API paths bypass Access on that host (bearer/UUID
+below), so agents never touch the Access login. `urls` in responses are built from
+the request origin: whichever host a client calls is the host its file URLs use.
+
+- `stories.facupresa.com` — no nginx basic auth; Cloudflare Access at the edge plus an
+  nginx allowlist of Cloudflare ranges (direct-to-origin traffic gets 403, so Access
+  cannot be skipped by hitting the VPS IP). Vhost reference: `deploy/nginx/stories.facupresa.com`.
+- `mdstories.wefaber.net` — unchanged (basic auth on `/`, open `/codemode/`, `/f/`, `/health`)
+  until verified consumers stop using it; then it is retired or reduced to redirects.
 
 ## Auth
 
@@ -85,7 +100,9 @@ Two traps this exists to avoid:
 
 Push to `main` runs `.github/workflows/deploy.yml` on the `vps-faku-org` runner:
 build, then `~/deploy/mdstories-render.sh` (new release dir, `current` symlink swap,
-restart, health check, keep the last 5 releases). Manual run:
+restart, health check, keep the last 5 releases). The deploy swaps the release behind
+both hosts at once; nginx vhosts are not part of the deploy (change them by hand from
+`deploy/nginx/`). Manual run:
 
 ```bash
 ~/deploy/mdstories-render.sh ~/repos/mdstories

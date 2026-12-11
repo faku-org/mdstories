@@ -105,7 +105,7 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
                 setMode(id)
                 setMessage(null)
               }}
-              className={`h-8 rounded-full px-3 text-xs max-md:h-10 max-md:text-sm font-medium transition-colors ${mode === id ? 'bg-white/[0.1] text-ink' : 'text-ink-muted hover:text-ink'}`}
+              className={`h-8 rounded-full px-3 text-xs max-md:h-10 max-md:text-sm font-medium transition-colors ${mode === id ? 'bg-text/[0.1] text-text' : 'text-muted hover:text-text'}`}
             >
               {text}
             </button>
@@ -122,7 +122,7 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
           {mode === 'google' ? (
             <>
               <TextField label="Nombre o link" value={query} onChange={setQuery} placeholder="Playfair Display, o https://fonts.google.com/specimen/…" />
-              <p className="text-xs text-ink-muted">
+              <p className="text-xs text-muted">
                 Se descarga una sola vez (Google ve el nombre de la fuente y tu IP) y queda guardada en este navegador: después funciona sin conexión.
               </p>
             </>
@@ -136,7 +136,7 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
                   <Button onClick={() => fileRef.current?.click()}>
                     <Upload className="size-4" /> {file ? 'Cambiar' : 'Elegir archivo'}
                   </Button>
-                  <span className="min-w-0 flex-1 truncate text-xs text-ink-muted">{file ? file.name : '.woff2, .woff, .ttf u .otf (hasta 8 MB)'}</span>
+                  <span className="min-w-0 flex-1 truncate text-xs text-muted">{file ? file.name : '.woff2, .woff, .ttf u .otf (hasta 8 MB)'}</span>
                   <input
                     id={fileId}
                     ref={fileRef}
@@ -165,7 +165,7 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
                   {!variable && <Select label="Peso de este archivo" value={weight} options={WEIGHTS} onChange={setWeight} />}
                 </>
               )}
-              <p className="text-xs text-ink-muted">El archivo no sale de tu computadora: se guarda en este navegador.</p>
+              <p className="text-xs text-muted">El archivo no sale de tu computadora: se guarda en este navegador.</p>
             </>
           )}
           <div aria-live="polite" className={`min-h-4 text-xs ${message?.ok ? 'text-accent' : 'text-danger'}`}>
@@ -178,18 +178,18 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
       </section>
 
       <section className="space-y-2">
-        <h3 className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Guardadas en este navegador</h3>
+        <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">Guardadas en este navegador</h3>
         {fonts.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-line p-4 text-center text-xs text-ink-muted">Todavía no agregaste ninguna fuente.</div>
+          <div className="rounded-control border border-dashed border-border p-4 text-center text-xs text-muted">Todavía no agregaste ninguna fuente.</div>
         ) : (
           <ul className="space-y-1">
             {fonts.map((f) => (
-              <li key={f.id} className="flex items-center gap-2 rounded-lg p-1.5 hover:bg-white/[0.04]">
+              <li key={f.id} className="flex items-center gap-2 rounded-control p-1.5 hover:bg-text/[0.04]">
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-base" style={{ fontFamily: fontStack(f) }}>
                     {f.label}
                   </div>
-                  <div className="text-xs text-ink-muted tabular-nums">{f.min === f.max ? `peso ${f.min}` : `pesos ${f.min}–${f.max}`}</div>
+                  <div className="text-xs text-muted tabular-nums">{f.min === f.max ? `peso ${f.min}` : `pesos ${f.min}–${f.max}`}</div>
                 </div>
                 <Button aria-pressed={bodyFont === f.id} className={bodyFont === f.id ? 'ring-1 ring-accent' : ''} onClick={() => onUse('bodyFont', f.id)}>
                   Texto
@@ -216,7 +216,7 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
                     type="button"
                     title={`Borrar ${f.label}`}
                     onClick={() => setConfirming(f.id)}
-                    className="rounded-md p-2 text-ink-muted hover:bg-danger/10 hover:text-danger"
+                    className="rounded-control p-2 text-muted hover:bg-danger/10 hover:text-danger"
                   >
                     <Trash2 className="size-4" />
                     <span className="sr-only">Borrar {f.label}</span>
@@ -226,7 +226,7 @@ function Body({ bodyFont, headingFont, onUse }: Pick<Props, 'bodyFont' | 'headin
             ))}
           </ul>
         )}
-        <p className="text-xs text-ink-muted">Si borrás una fuente que usa un estilo, ese estilo pasa a Inter.</p>
+        <p className="text-xs text-muted">Si borrás una fuente que usa un estilo, ese estilo pasa a Inter.</p>
       </section>
     </div>
   )
