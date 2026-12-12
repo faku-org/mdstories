@@ -1,4 +1,4 @@
-# Fixes 2026-12-11 — v0.7.0
+# Fixes 2026-12-11 — v0.7.0 (favicon en v0.7.1)
 
 ## Hosting: stories.facupresa.com detrás de Cloudflare Access
 
@@ -25,6 +25,9 @@
 - [x] Tema claro además del oscuro (Forest light), toggle en la toolbar + atajo `T`, pintado antes del
       primer render desde `index.html` (sin flash). La historia exportada no sigue el tema: usa `--st-*`.
 - [x] `bun run check` verde y export headless verificado contra el build nuevo (Arte.md → 4 PNG 1080×1920).
+
+- [x] Favicon propio (marca tarjeta de historia en Forest) + PNG 16/32, apple-touch-icon 180 y manifest
+      con iconos 192/512 generados desde la misma geometría (`public/favicon.svg`), en v0.7.1.
 
 ## Pendiente
 
